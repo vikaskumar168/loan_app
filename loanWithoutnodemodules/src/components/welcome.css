@@ -1,0 +1,39 @@
+.welcome-container {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(to right, #d477e0, #e26363);
+    color: white;
+    min-height: 100vh;
+  }
+  
+  header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+  }
+  
+  header p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+  }
+  
+  .button-group button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    background-color: rgb(137, 209, 209);
+    color: #f50808;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .button-group button:hover {
+    background-color: #f0f0f0;
+    color: #3fe70c;
+  }
+
+  .name{
+    color:#000000;
+  }
+  

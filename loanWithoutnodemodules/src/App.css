@@ -1,0 +1,43 @@
+.App {
+  font-family: sans-serif;
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+  background-color: #2a3cdd;
+}
+
+form {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+input {
+  display: block;
+  margin: 5px 0;
+  padding: 8px;
+  width: 100%;
+}
+
+button {
+  padding: 10px;
+  background-color: #3b0beb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+
+.menu {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.menu button {
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}

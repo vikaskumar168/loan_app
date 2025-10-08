@@ -1,0 +1,722 @@
+2025-10-06 15:14:02,INFO,Accounts table created or already exists.
+2025-10-06 15:14:02,INFO,Starting Flask application...
+2025-10-06 15:14:02,INFO,[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-06 15:14:02,INFO,[33mPress CTRL+C to quit[0m
+2025-10-06 15:14:02,INFO, * Restarting with stat
+2025-10-06 15:14:02,INFO,Accounts table created or already exists.
+2025-10-06 15:14:02,INFO,Starting Flask application...
+2025-10-06 15:14:02,WARNING, * Debugger is active!
+2025-10-06 15:14:02,INFO, * Debugger PIN: 114-618-745
+2025-10-06 15:14:50,INFO,Received account creation request: {'name': 'Ritesh', 'email': 'ritesh@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '6787901234567', 'password': 'ritesh@123'}
+2025-10-06 15:14:50,INFO,Next account number generated: 1011
+2025-10-06 15:14:50,INFO,Account 1011 saved successfully.
+2025-10-06 15:14:50,INFO,Account created successfully: 1011
+2025-10-06 15:14:50,INFO,127.0.0.1 - - [06/Oct/2025 15:14:50] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-06 15:16:55,INFO,Login attempt for name=Ritesh, adhaar=6787901234567
+2025-10-06 15:16:55,INFO,Login successful for account 1011
+2025-10-06 15:16:55,INFO,127.0.0.1 - - [06/Oct/2025 15:16:55] "POST /login HTTP/1.1" 200 -
+2025-10-06 15:17:07,INFO,Fetching account details for JWT identity: 1011
+2025-10-06 15:17:07,INFO,Account 1011 fetched successfully.
+2025-10-06 15:17:07,INFO,127.0.0.1 - - [06/Oct/2025 15:17:07] "GET /my_account HTTP/1.1" 200 -
+2025-10-06 15:17:16,INFO,Fetching all accounts
+2025-10-06 15:17:16,INFO,Fetched 6 accounts from database.
+2025-10-06 15:17:16,INFO,Fetched 6 accounts
+2025-10-06 15:17:16,INFO,127.0.0.1 - - [06/Oct/2025 15:17:16] "GET /accounts HTTP/1.1" 200 -
+2025-10-06 15:17:26,INFO,Calculating interest for account: 1011
+2025-10-06 15:17:26,INFO,Account 1011 fetched successfully.
+2025-10-06 15:17:26,INFO,Calculating interest: balance=1123334.0, account_type=savings
+2025-10-06 15:17:26,INFO,Interest for savings account: 44933.36
+2025-10-06 15:17:26,INFO,Interest calculated for account 1011: 44933.36
+2025-10-06 15:17:26,INFO,127.0.0.1 - - [06/Oct/2025 15:17:26] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-06 15:17:42,INFO,Loan request for account 1011
+2025-10-06 15:17:42,INFO,Params: loan_type=business, tan_number=None, pancard_number=ABCDE3344J
+2025-10-06 15:17:42,INFO,Account 1011 fetched successfully.
+2025-10-06 15:17:42,WARNING,Invalid loan type for savings account: business
+2025-10-06 15:17:42,INFO,127.0.0.1 - - [06/Oct/2025 15:17:42] "[31m[1mGET /loan?pancard_number=ABCDE3344J&loan_type=business HTTP/1.1[0m" 400 -
+2025-10-06 15:17:48,INFO,Loan request for account 1011
+2025-10-06 15:17:48,INFO,Params: loan_type=home, tan_number=None, pancard_number=ABCDE3344J
+2025-10-06 15:17:48,INFO,Account 1011 fetched successfully.
+2025-10-06 15:17:48,INFO,Calculating loan: balance=1123334.0, account_type=savings, loan_type=home
+2025-10-06 15:17:48,INFO,Loan approved for savings account: 898667.2
+2025-10-06 15:17:48,INFO,Loan approved for account 1011: 898667.2
+2025-10-06 15:17:48,INFO,127.0.0.1 - - [06/Oct/2025 15:17:48] "GET /loan?pancard_number=ABCDE3344J&loan_type=home HTTP/1.1" 200 -
+2025-10-06 15:17:54,INFO,Loan request for account 1011
+2025-10-06 15:17:54,INFO,Params: loan_type=home, tan_number=None, pancard_number=None
+2025-10-06 15:17:54,INFO,Account 1011 fetched successfully.
+2025-10-06 15:17:54,WARNING,Missing PAN card number
+2025-10-06 15:17:54,INFO,127.0.0.1 - - [06/Oct/2025 15:17:54] "[31m[1mGET /loan?loan_type=home HTTP/1.1[0m" 400 -
+2025-10-06 15:17:57,INFO,Loan request for account 1011
+2025-10-06 15:17:57,INFO,Params: loan_type=home, tan_number=None, pancard_number=ABCDE3344J
+2025-10-06 15:17:57,INFO,Account 1011 fetched successfully.
+2025-10-06 15:17:57,INFO,Calculating loan: balance=1123334.0, account_type=savings, loan_type=home
+2025-10-06 15:17:57,INFO,Loan approved for savings account: 898667.2
+2025-10-06 15:17:57,INFO,Loan approved for account 1011: 898667.2
+2025-10-06 15:17:57,INFO,127.0.0.1 - - [06/Oct/2025 15:17:57] "GET /loan?pancard_number=ABCDE3344J&loan_type=home HTTP/1.1" 200 -
+2025-10-06 15:18:02,INFO,Transaction request: {'amount': 23000.0, 'is_deposit': True}
+2025-10-06 15:18:02,INFO,Account 1010 fetched successfully.
+2025-10-06 15:18:02,INFO,Attempting deposit: balance=112334.0, amount=23000.0
+2025-10-06 15:18:02,INFO,Deposit successful: new_balance=135334.0
+2025-10-06 15:18:02,INFO,127.0.0.1 - - [06/Oct/2025 15:18:02] "PUT /transaction HTTP/1.1" 200 -
+2025-10-06 15:18:09,INFO,127.0.0.1 - - [06/Oct/2025 15:18:09] "[31m[1mPUT /transaction HTTP/1.1[0m" 401 -
+2025-10-06 15:18:10,INFO,127.0.0.1 - - [06/Oct/2025 15:18:10] "[31m[1mPUT /transaction HTTP/1.1[0m" 401 -
+2025-10-06 15:18:16,INFO,Login attempt for name=Ritesh, adhaar=6787901234567
+2025-10-06 15:18:16,INFO,Login successful for account 1011
+2025-10-06 15:18:16,INFO,127.0.0.1 - - [06/Oct/2025 15:18:16] "POST /login HTTP/1.1" 200 -
+2025-10-06 15:18:33,INFO,Transaction request: {'amount': 23000.0, 'is_deposit': False}
+2025-10-06 15:18:33,INFO,Account 1011 fetched successfully.
+2025-10-06 15:18:33,INFO,Attempting withdrawal: balance=1123334.0, amount=23000.0
+2025-10-06 15:18:33,INFO,Withdrawal successful: new_balance=1100334.0
+2025-10-06 15:18:33,INFO,127.0.0.1 - - [06/Oct/2025 15:18:33] "PUT /transaction HTTP/1.1" 200 -
+2025-10-06 15:18:38,INFO,Transaction request: {'amount': 23000.0, 'is_deposit': False}
+2025-10-06 15:18:38,INFO,Account 1011 fetched successfully.
+2025-10-06 15:18:38,INFO,Attempting withdrawal: balance=1100334.0, amount=23000.0
+2025-10-06 15:18:38,INFO,Withdrawal successful: new_balance=1077334.0
+2025-10-06 15:18:38,INFO,127.0.0.1 - - [06/Oct/2025 15:18:38] "PUT /transaction HTTP/1.1" 200 -
+2025-10-06 15:18:43,INFO,Transaction request: {'amount': 23000.0, 'is_deposit': True}
+2025-10-06 15:18:43,INFO,Account 1011 fetched successfully.
+2025-10-06 15:18:43,INFO,Attempting deposit: balance=1077334.0, amount=23000.0
+2025-10-06 15:18:43,INFO,Deposit successful: new_balance=1100334.0
+2025-10-06 15:18:43,INFO,127.0.0.1 - - [06/Oct/2025 15:18:43] "PUT /transaction HTTP/1.1" 200 -
+2025-10-06 15:22:32,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\log_analysis.py', reloading
+2025-10-06 15:22:32,INFO, * Restarting with stat
+2025-10-06 15:22:32,INFO,Accounts table created or already exists.
+2025-10-06 15:22:32,INFO,Starting Flask application...
+2025-10-06 15:22:32,WARNING, * Debugger is active!
+2025-10-06 15:22:32,INFO, * Debugger PIN: 114-618-745
+2025-10-06 15:23:11,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\log_analysis.py', reloading
+2025-10-06 15:23:11,INFO, * Restarting with stat
+2025-10-06 15:23:12,INFO,Accounts table created or already exists.
+2025-10-06 15:23:12,INFO,Starting Flask application...
+2025-10-06 15:23:12,WARNING, * Debugger is active!
+2025-10-06 15:23:12,INFO, * Debugger PIN: 114-618-745
+2025-10-06 15:34:25,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\log_analysis.py', reloading
+2025-10-06 15:34:25,INFO, * Restarting with stat
+2025-10-06 15:34:26,INFO,Accounts table created or already exists.
+2025-10-06 15:34:26,INFO,Starting Flask application...
+2025-10-06 15:34:26,WARNING, * Debugger is active!
+2025-10-06 15:34:26,INFO, * Debugger PIN: 114-618-745
+2025-10-06 16:44:41,INFO,Accounts table created or already exists.
+2025-10-06 16:44:41,INFO,Starting Flask application...
+2025-10-06 16:44:41,INFO,[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-06 16:44:41,INFO,[33mPress CTRL+C to quit[0m
+2025-10-06 16:44:41,INFO, * Restarting with stat
+2025-10-06 16:44:41,INFO,Accounts table created or already exists.
+2025-10-06 16:44:41,INFO,Starting Flask application...
+2025-10-06 16:44:41,WARNING, * Debugger is active!
+2025-10-06 16:44:41,INFO, * Debugger PIN: 114-618-745
+2025-10-06 16:45:03,INFO,Received account creation request: {'name': 'Vikash', 'email': 'vikash@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '6787901234567', 'password': 'vikash@123'}
+2025-10-06 16:45:03,INFO,Next account number generated: 1012
+2025-10-06 16:45:03,INFO,Account 1012 saved successfully.
+2025-10-06 16:45:03,INFO,Account created successfully: 1012
+2025-10-06 16:45:03,INFO,127.0.0.1 - - [06/Oct/2025 16:45:03] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-06 16:45:16,INFO,Login attempt for name=vikash, adhaar=6787901234567
+2025-10-06 16:45:16,WARNING,Invalid login credentials
+2025-10-06 16:45:16,INFO,127.0.0.1 - - [06/Oct/2025 16:45:16] "[31m[1mPOST /login HTTP/1.1[0m" 401 -
+2025-10-06 16:45:23,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-06 16:45:23,INFO,Login successful for account 1012
+2025-10-06 16:45:23,INFO,127.0.0.1 - - [06/Oct/2025 16:45:23] "POST /login HTTP/1.1" 200 -
+2025-10-06 16:45:34,INFO,Fetching account details for JWT identity: 1012
+2025-10-06 16:45:34,INFO,Account 1012 fetched successfully.
+2025-10-06 16:45:34,INFO,127.0.0.1 - - [06/Oct/2025 16:45:34] "GET /my_account HTTP/1.1" 200 -
+2025-10-07 15:08:11,INFO,Starting Flask application...
+2025-10-07 15:08:11,INFO,[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-07 15:08:11,INFO,[33mPress CTRL+C to quit[0m
+2025-10-07 15:08:11,INFO, * Restarting with stat
+2025-10-07 15:08:12,INFO,Starting Flask application...
+2025-10-07 15:08:12,WARNING, * Debugger is active!
+2025-10-07 15:08:12,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:08:42,INFO,Received account creation request: {'name': 'Vikash', 'email': 'vikash@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '6787901234567', 'password': 'vikash@123'}
+2025-10-07 15:08:42,INFO,Next account number generated: 1006
+2025-10-07 15:08:42,INFO,Next account number generated: 1006
+2025-10-07 15:08:43,INFO,Account 1006 saved successfully.
+2025-10-07 15:08:43,INFO,Account created successfully: 1006
+2025-10-07 15:08:43,INFO,127.0.0.1 - - [07/Oct/2025 15:08:43] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-07 15:09:49,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-07 15:09:49,ERROR,Error fetching credentials: models.account.Account() got multiple values for keyword argument '_id'
+2025-10-07 15:09:49,WARNING,Password Verification failed
+2025-10-07 15:09:49,INFO,127.0.0.1 - - [07/Oct/2025 15:09:49] "POST /login HTTP/1.1" 200 -
+2025-10-07 15:11:48,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\models\\account.py', reloading
+2025-10-07 15:11:48,INFO, * Restarting with stat
+2025-10-07 15:11:49,INFO,Starting Flask application...
+2025-10-07 15:11:49,WARNING, * Debugger is active!
+2025-10-07 15:11:49,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:11:54,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-07 15:11:54,INFO,Login successful for account 1006
+2025-10-07 15:11:54,INFO,127.0.0.1 - - [07/Oct/2025 15:11:54] "POST /login HTTP/1.1" 200 -
+2025-10-07 15:12:38,INFO,Transaction request: {'amount': 230000.0, 'is_deposit': True}
+2025-10-07 15:12:38,WARNING,Account 1006 not found.
+2025-10-07 15:12:38,WARNING,Transaction failed: Account not found
+2025-10-07 15:12:38,INFO,127.0.0.1 - - [07/Oct/2025 15:12:38] "[33mPUT /transaction HTTP/1.1[0m" 404 -
+2025-10-07 15:12:44,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\models\\account.py', reloading
+2025-10-07 15:12:45,INFO, * Restarting with stat
+2025-10-07 15:12:46,INFO,Starting Flask application...
+2025-10-07 15:12:46,WARNING, * Debugger is active!
+2025-10-07 15:12:46,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:13:01,INFO,Received account creation request: {'name': 'Vikash', 'email': 'vikash@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '6787901234567', 'password': 'vikash@123'}
+2025-10-07 15:13:01,INFO,Next account number generated: 1007
+2025-10-07 15:13:01,INFO,Next account number generated: 1007
+2025-10-07 15:13:01,INFO,Account 1007 saved successfully.
+2025-10-07 15:13:01,INFO,Account created successfully: 1007
+2025-10-07 15:13:01,INFO,127.0.0.1 - - [07/Oct/2025 15:13:01] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-07 15:13:10,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-07 15:13:11,INFO,Login successful for account 1006
+2025-10-07 15:13:11,INFO,127.0.0.1 - - [07/Oct/2025 15:13:11] "POST /login HTTP/1.1" 200 -
+2025-10-07 15:13:25,INFO,Fetching account details for JWT identity: 1006
+2025-10-07 15:13:25,WARNING,Account 1006 not found.
+2025-10-07 15:13:25,INFO,127.0.0.1 - - [07/Oct/2025 15:13:25] "[33mGET /my_account HTTP/1.1[0m" 404 -
+2025-10-07 15:22:04,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\models\\account.py', reloading
+2025-10-07 15:22:04,INFO, * Restarting with stat
+2025-10-07 15:22:05,INFO,Starting Flask application...
+2025-10-07 15:22:05,WARNING, * Debugger is active!
+2025-10-07 15:22:05,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:23:00,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-07 15:23:01,INFO,Login successful for account 1006
+2025-10-07 15:23:01,INFO,127.0.0.1 - - [07/Oct/2025 15:23:01] "POST /login HTTP/1.1" 200 -
+2025-10-07 15:23:19,INFO,Fetching account details for JWT identity: 1006
+2025-10-07 15:23:19,INFO,Account 1006 fetched successfully.
+2025-10-07 15:23:19,ERROR,Error fetching account 1006: models.account.Account() got multiple values for keyword argument '_id'
+2025-10-07 15:23:19,INFO,127.0.0.1 - - [07/Oct/2025 15:23:19] "[33mGET /my_account HTTP/1.1[0m" 404 -
+2025-10-07 15:24:32,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\models\\account.py', reloading
+2025-10-07 15:24:33,INFO, * Restarting with stat
+2025-10-07 15:24:33,INFO,Starting Flask application...
+2025-10-07 15:24:33,WARNING, * Debugger is active!
+2025-10-07 15:24:33,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:25:09,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\models\\account.py', reloading
+2025-10-07 15:25:10,INFO, * Restarting with stat
+2025-10-07 15:25:10,INFO,Starting Flask application...
+2025-10-07 15:25:10,WARNING, * Debugger is active!
+2025-10-07 15:25:10,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:25:16,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-07 15:25:17,INFO,Login successful for account 1006
+2025-10-07 15:25:17,INFO,127.0.0.1 - - [07/Oct/2025 15:25:17] "POST /login HTTP/1.1" 200 -
+2025-10-07 15:25:28,INFO,Fetching account details for JWT identity: 1006
+2025-10-07 15:25:28,INFO,Account 1006 fetched successfully.
+2025-10-07 15:25:28,INFO,127.0.0.1 - - [07/Oct/2025 15:25:28] "GET /my_account HTTP/1.1" 200 -
+2025-10-07 15:25:38,INFO,Calculating interest for account: 1006
+2025-10-07 15:25:38,INFO,Account 1006 fetched successfully.
+2025-10-07 15:25:38,INFO,Calculating interest: balance=1123334.0, account_type=savings
+2025-10-07 15:25:38,INFO,Interest for savings account: 44933.36
+2025-10-07 15:25:38,INFO,Interest calculated for account 1006: 44933.36
+2025-10-07 15:25:38,INFO,127.0.0.1 - - [07/Oct/2025 15:25:38] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-07 15:25:51,INFO,Transaction request: {'amount': 230000.0, 'is_deposit': True}
+2025-10-07 15:25:51,INFO,Account 1006 fetched successfully.
+2025-10-07 15:25:51,INFO,Attempting deposit: balance=1123334.0, amount=230000.0
+2025-10-07 15:25:51,INFO,Deposit successful: new_balance=1353334.0
+2025-10-07 15:25:51,INFO,127.0.0.1 - - [07/Oct/2025 15:25:51] "PUT /transaction HTTP/1.1" 200 -
+2025-10-07 15:28:12,INFO, * Detected change in 'C:\\Users\\Administrator\\PycharmProjects\\oops\\bank\\controllers\\accountcontroller.py', reloading
+2025-10-07 15:28:13,INFO, * Restarting with stat
+2025-10-07 15:28:13,INFO,Starting Flask application...
+2025-10-07 15:28:13,WARNING, * Debugger is active!
+2025-10-07 15:28:13,INFO, * Debugger PIN: 114-618-745
+2025-10-07 15:28:22,INFO,Received account creation request: {'name': 'Vikash', 'email': 'vikash@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '6787901234567', 'password': 'vikash@123'}
+2025-10-07 15:28:22,WARNING,Duplicate Aadhaar number detected
+2025-10-07 15:28:22,INFO,127.0.0.1 - - [07/Oct/2025 15:28:22] "[31m[1mPOST /add_account HTTP/1.1[0m" 409 -
+2025-10-07 15:33:46,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-07 15:33:46,INFO,Login successful for account 1006
+2025-10-07 15:33:46,INFO,127.0.0.1 - - [07/Oct/2025 15:33:46] "POST /login HTTP/1.1" 200 -
+2025-10-07 15:34:40,ERROR,Unhandled exception: 404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+2025-10-07 15:34:40,INFO,127.0.0.1 - - [07/Oct/2025 15:34:40] "[35m[1mDELETE /delete_account/ HTTP/1.1[0m" 500 -
+2025-10-07 15:35:13,INFO,Delete request for account 1006
+2025-10-07 15:35:13,INFO,Account 1006 fetched successfully.
+2025-10-07 15:35:13,INFO,Account 1006 deleted successfully.
+2025-10-07 15:35:13,INFO,Account 1006 deleted successfully
+2025-10-07 15:35:13,INFO,127.0.0.1 - - [07/Oct/2025 15:35:13] "DELETE /delete_account HTTP/1.1" 200 -
+2025-10-07 15:35:23,INFO,Received account creation request: {'name': 'Vikash', 'email': 'vikash@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '6787901234567', 'password': 'vikash@123'}
+2025-10-07 15:35:23,ERROR,Error fetching credentials: 'NoneType' object is not subscriptable
+2025-10-07 15:35:23,INFO,Next account number generated: 1006
+2025-10-07 15:35:23,INFO,Next account number generated: 1006
+2025-10-07 15:35:23,INFO,Account 1006 saved successfully.
+2025-10-07 15:35:23,INFO,Account created successfully: 1006
+2025-10-07 15:35:23,INFO,127.0.0.1 - - [07/Oct/2025 15:35:23] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-07 15:41:40,INFO,Received account creation request: {'name': 'Ritesh', 'email': 'ritesh@gmail.com', 'balance': 1123334, 'account_type': 'savings', 'adhaar_number': '7687901234567', 'password': 'vikash@123'}
+2025-10-07 15:41:40,ERROR,Error fetching credentials: 'NoneType' object is not subscriptable
+2025-10-07 15:41:40,INFO,Next account number generated: 1007
+2025-10-07 15:41:40,INFO,Next account number generated: 1007
+2025-10-07 15:41:41,INFO,Account 1007 saved successfully.
+2025-10-07 15:41:41,INFO,Account created successfully: 1007
+2025-10-07 15:41:41,INFO,127.0.0.1 - - [07/Oct/2025 15:41:41] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-07 15:42:57,INFO,Login attempt for name=Ritesh, adhaar=7687901234567
+2025-10-07 15:42:57,INFO,Login successful for account 1007
+2025-10-07 15:42:57,INFO,127.0.0.1 - - [07/Oct/2025 15:42:57] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:34:55,INFO,Starting Flask application...
+2025-10-08 15:34:55,INFO,[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-10-08 15:34:55,INFO,[33mPress CTRL+C to quit[0m
+2025-10-08 15:34:55,INFO, * Restarting with stat
+2025-10-08 15:34:56,INFO,Starting Flask application...
+2025-10-08 15:34:56,WARNING, * Debugger is active!
+2025-10-08 15:34:57,INFO, * Debugger PIN: 114-618-745
+2025-10-08 15:38:12,INFO,127.0.0.1 - - [08/Oct/2025 15:38:12] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:38:12,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-08 15:38:13,WARNING,Password Verification failed
+2025-10-08 15:38:13,INFO,127.0.0.1 - - [08/Oct/2025 15:38:13] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:38:24,INFO,127.0.0.1 - - [08/Oct/2025 15:38:24] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:38:25,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-08 15:38:25,INFO,Login successful for account 1006
+2025-10-08 15:38:25,INFO,127.0.0.1 - - [08/Oct/2025 15:38:25] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:38:36,INFO,127.0.0.1 - - [08/Oct/2025 15:38:36] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:38:37,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-08 15:38:37,INFO,Login successful for account 1006
+2025-10-08 15:38:37,INFO,127.0.0.1 - - [08/Oct/2025 15:38:37] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:42:15,INFO,127.0.0.1 - - [08/Oct/2025 15:42:15] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:42:15,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-08 15:42:15,INFO,Login successful for account 1006
+2025-10-08 15:42:15,INFO,127.0.0.1 - - [08/Oct/2025 15:42:15] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:42:15,INFO,127.0.0.1 - - [08/Oct/2025 15:42:15] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:42:16,INFO,127.0.0.1 - - [08/Oct/2025 15:42:16] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:42:16,INFO,Fetching account details for JWT identity: 1006
+2025-10-08 15:42:16,INFO,Account 1006 fetched successfully.
+2025-10-08 15:42:16,INFO,127.0.0.1 - - [08/Oct/2025 15:42:16] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:42:16,INFO,Fetching account details for JWT identity: 1006
+2025-10-08 15:42:16,INFO,Account 1006 fetched successfully.
+2025-10-08 15:42:16,INFO,127.0.0.1 - - [08/Oct/2025 15:42:16] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:42:43,INFO,127.0.0.1 - - [08/Oct/2025 15:42:43] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 15:42:44,INFO,Transaction request: {'amount': '100000', 'is_deposit': True}
+2025-10-08 15:42:44,INFO,Account 1006 fetched successfully.
+2025-10-08 15:42:44,INFO,Attempting deposit: balance=1123334.0, amount=100000.0
+2025-10-08 15:42:44,INFO,Deposit successful: new_balance=1223334.0
+2025-10-08 15:42:44,INFO,127.0.0.1 - - [08/Oct/2025 15:42:44] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 15:42:55,INFO,127.0.0.1 - - [08/Oct/2025 15:42:55] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:42:55,INFO,Login attempt for name=, adhaar=
+2025-10-08 15:42:55,WARNING,Missing login fields
+2025-10-08 15:42:55,INFO,127.0.0.1 - - [08/Oct/2025 15:42:55] "[31m[1mPOST /login HTTP/1.1[0m" 400 -
+2025-10-08 15:43:15,INFO,127.0.0.1 - - [08/Oct/2025 15:43:15] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:43:16,INFO,Login attempt for name=Vikash, adhaar=6787901234567
+2025-10-08 15:43:16,INFO,Login successful for account 1006
+2025-10-08 15:43:16,INFO,127.0.0.1 - - [08/Oct/2025 15:43:16] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:43:16,INFO,127.0.0.1 - - [08/Oct/2025 15:43:16] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:43:16,INFO,127.0.0.1 - - [08/Oct/2025 15:43:16] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:43:16,INFO,Fetching account details for JWT identity: 1006
+2025-10-08 15:43:16,INFO,Account 1006 fetched successfully.
+2025-10-08 15:43:16,INFO,127.0.0.1 - - [08/Oct/2025 15:43:16] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:43:16,INFO,Fetching account details for JWT identity: 1006
+2025-10-08 15:43:16,INFO,Account 1006 fetched successfully.
+2025-10-08 15:43:16,INFO,127.0.0.1 - - [08/Oct/2025 15:43:16] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:43:29,INFO,127.0.0.1 - - [08/Oct/2025 15:43:29] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 15:43:29,INFO,Transaction request: {'amount': '10', 'is_deposit': True}
+2025-10-08 15:43:29,INFO,Account 1006 fetched successfully.
+2025-10-08 15:43:29,INFO,Attempting deposit: balance=1223334.0, amount=10.0
+2025-10-08 15:43:29,INFO,Deposit successful: new_balance=1223344.0
+2025-10-08 15:43:29,INFO,127.0.0.1 - - [08/Oct/2025 15:43:29] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 15:44:35,INFO,127.0.0.1 - - [08/Oct/2025 15:44:35] "OPTIONS /add_account HTTP/1.1" 200 -
+2025-10-08 15:44:35,INFO,Received account creation request: {'name': 'Vikas', 'balance': '84308', 'account_type': 'savings', 'adhaar_number': '123412341234', 'password': 'Vikas@123'}
+2025-10-08 15:44:35,ERROR,Error fetching credentials: 'NoneType' object is not subscriptable
+2025-10-08 15:44:35,INFO,Next account number generated: 1008
+2025-10-08 15:44:35,INFO,Next account number generated: 1008
+2025-10-08 15:44:36,INFO,Account 1008 saved successfully.
+2025-10-08 15:44:36,INFO,Account created successfully: 1008
+2025-10-08 15:44:36,INFO,127.0.0.1 - - [08/Oct/2025 15:44:36] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-08 15:44:59,INFO,127.0.0.1 - - [08/Oct/2025 15:44:59] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:44:59,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 15:44:59,INFO,Login successful for account 1008
+2025-10-08 15:44:59,INFO,127.0.0.1 - - [08/Oct/2025 15:44:59] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:44:59,INFO,127.0.0.1 - - [08/Oct/2025 15:44:59] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:45:00,INFO,127.0.0.1 - - [08/Oct/2025 15:45:00] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:45:00,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 15:45:00,INFO,Account 1008 fetched successfully.
+2025-10-08 15:45:00,INFO,127.0.0.1 - - [08/Oct/2025 15:45:00] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:45:00,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 15:45:00,INFO,Account 1008 fetched successfully.
+2025-10-08 15:45:00,INFO,127.0.0.1 - - [08/Oct/2025 15:45:00] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:45:10,INFO,127.0.0.1 - - [08/Oct/2025 15:45:10] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 15:45:10,INFO,Transaction request: {'amount': '10', 'is_deposit': True}
+2025-10-08 15:45:10,INFO,Account 1008 fetched successfully.
+2025-10-08 15:45:10,INFO,Attempting deposit: balance=84308.0, amount=10.0
+2025-10-08 15:45:10,INFO,Deposit successful: new_balance=84318.0
+2025-10-08 15:45:10,INFO,127.0.0.1 - - [08/Oct/2025 15:45:10] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 15:53:32,INFO,127.0.0.1 - - [08/Oct/2025 15:53:32] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:53:32,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 15:53:32,INFO,Account 1008 fetched successfully.
+2025-10-08 15:53:32,INFO,127.0.0.1 - - [08/Oct/2025 15:53:32] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:54:02,INFO,127.0.0.1 - - [08/Oct/2025 15:54:02] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:54:02,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 15:54:03,INFO,Login successful for account 1008
+2025-10-08 15:54:03,INFO,127.0.0.1 - - [08/Oct/2025 15:54:03] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:54:03,INFO,127.0.0.1 - - [08/Oct/2025 15:54:03] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:54:03,INFO,127.0.0.1 - - [08/Oct/2025 15:54:03] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:54:03,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 15:54:03,INFO,Account 1008 fetched successfully.
+2025-10-08 15:54:03,INFO,127.0.0.1 - - [08/Oct/2025 15:54:03] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:54:03,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 15:54:03,INFO,Account 1008 fetched successfully.
+2025-10-08 15:54:03,INFO,127.0.0.1 - - [08/Oct/2025 15:54:03] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:54:46,INFO,127.0.0.1 - - [08/Oct/2025 15:54:46] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:54:47,INFO,127.0.0.1 - - [08/Oct/2025 15:54:47] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:54:47,INFO,Calculating interest for account: 1008
+2025-10-08 15:54:47,INFO,Account 1008 fetched successfully.
+2025-10-08 15:54:47,INFO,Calculating interest: balance=84318.0, account_type=savings
+2025-10-08 15:54:47,INFO,Interest for savings account: 3372.72
+2025-10-08 15:54:47,INFO,Interest calculated for account 1008: 3372.72
+2025-10-08 15:54:47,INFO,127.0.0.1 - - [08/Oct/2025 15:54:47] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:54:47,INFO,Calculating interest for account: 1008
+2025-10-08 15:54:47,INFO,Account 1008 fetched successfully.
+2025-10-08 15:54:47,INFO,Calculating interest: balance=84318.0, account_type=savings
+2025-10-08 15:54:47,INFO,Interest for savings account: 3372.72
+2025-10-08 15:54:47,INFO,Interest calculated for account 1008: 3372.72
+2025-10-08 15:54:47,INFO,127.0.0.1 - - [08/Oct/2025 15:54:47] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:56:38,INFO,127.0.0.1 - - [08/Oct/2025 15:56:38] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:56:38,INFO,127.0.0.1 - - [08/Oct/2025 15:56:38] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:56:38,INFO,Calculating interest for account: 1008
+2025-10-08 15:56:38,INFO,Account 1008 fetched successfully.
+2025-10-08 15:56:38,INFO,Calculating interest: balance=84318.0, account_type=savings
+2025-10-08 15:56:38,INFO,Interest for savings account: 3372.72
+2025-10-08 15:56:38,INFO,Interest calculated for account 1008: 3372.72
+2025-10-08 15:56:38,INFO,127.0.0.1 - - [08/Oct/2025 15:56:38] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:56:38,INFO,Calculating interest for account: 1008
+2025-10-08 15:56:38,INFO,Account 1008 fetched successfully.
+2025-10-08 15:56:38,INFO,Calculating interest: balance=84318.0, account_type=savings
+2025-10-08 15:56:38,INFO,Interest for savings account: 3372.72
+2025-10-08 15:56:38,INFO,Interest calculated for account 1008: 3372.72
+2025-10-08 15:56:38,INFO,127.0.0.1 - - [08/Oct/2025 15:56:38] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:56:41,INFO,Calculating interest for account: 1008
+2025-10-08 15:56:41,INFO,Account 1008 fetched successfully.
+2025-10-08 15:56:41,INFO,Calculating interest: balance=84318.0, account_type=savings
+2025-10-08 15:56:41,INFO,Interest for savings account: 3372.72
+2025-10-08 15:56:41,INFO,Interest calculated for account 1008: 3372.72
+2025-10-08 15:56:41,INFO,127.0.0.1 - - [08/Oct/2025 15:56:41] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:56:41,INFO,Calculating interest for account: 1008
+2025-10-08 15:56:41,INFO,Account 1008 fetched successfully.
+2025-10-08 15:56:41,INFO,Calculating interest: balance=84318.0, account_type=savings
+2025-10-08 15:56:41,INFO,Interest for savings account: 3372.72
+2025-10-08 15:56:41,INFO,Interest calculated for account 1008: 3372.72
+2025-10-08 15:56:41,INFO,127.0.0.1 - - [08/Oct/2025 15:56:41] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:57:20,INFO,127.0.0.1 - - [08/Oct/2025 15:57:20] "OPTIONS /add_account HTTP/1.1" 200 -
+2025-10-08 15:57:20,INFO,Received account creation request: {'name': 'Ayush', 'balance': '10000', 'account_type': 'current', 'adhaar_number': '234523452345', 'password': 'Ayush@123'}
+2025-10-08 15:57:20,ERROR,Error fetching credentials: 'NoneType' object is not subscriptable
+2025-10-08 15:57:20,INFO,Next account number generated: 1009
+2025-10-08 15:57:20,INFO,Next account number generated: 1009
+2025-10-08 15:57:21,INFO,Account 1009 saved successfully.
+2025-10-08 15:57:21,INFO,Account created successfully: 1009
+2025-10-08 15:57:21,INFO,127.0.0.1 - - [08/Oct/2025 15:57:21] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-08 15:57:40,INFO,127.0.0.1 - - [08/Oct/2025 15:57:40] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 15:57:40,INFO,Login attempt for name=Ayush, adhaar=234523452345
+2025-10-08 15:57:40,INFO,Login successful for account 1009
+2025-10-08 15:57:40,INFO,127.0.0.1 - - [08/Oct/2025 15:57:40] "POST /login HTTP/1.1" 200 -
+2025-10-08 15:57:40,INFO,127.0.0.1 - - [08/Oct/2025 15:57:40] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:57:41,INFO,127.0.0.1 - - [08/Oct/2025 15:57:41] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:57:41,INFO,Fetching account details for JWT identity: 1009
+2025-10-08 15:57:41,INFO,Account 1009 fetched successfully.
+2025-10-08 15:57:41,INFO,127.0.0.1 - - [08/Oct/2025 15:57:41] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:57:41,INFO,Fetching account details for JWT identity: 1009
+2025-10-08 15:57:41,INFO,Account 1009 fetched successfully.
+2025-10-08 15:57:41,INFO,127.0.0.1 - - [08/Oct/2025 15:57:41] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:57:45,INFO,127.0.0.1 - - [08/Oct/2025 15:57:45] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:57:46,INFO,127.0.0.1 - - [08/Oct/2025 15:57:46] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:57:46,INFO,Calculating interest for account: 1009
+2025-10-08 15:57:46,INFO,Account 1009 fetched successfully.
+2025-10-08 15:57:46,INFO,Calculating interest: balance=10000.0, account_type=current
+2025-10-08 15:57:46,INFO,No interest applicable for current account
+2025-10-08 15:57:46,INFO,Interest calculated for account 1009: 0.0
+2025-10-08 15:57:46,INFO,127.0.0.1 - - [08/Oct/2025 15:57:46] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:57:46,INFO,Calculating interest for account: 1009
+2025-10-08 15:57:46,INFO,Account 1009 fetched successfully.
+2025-10-08 15:57:46,INFO,Calculating interest: balance=10000.0, account_type=current
+2025-10-08 15:57:46,INFO,No interest applicable for current account
+2025-10-08 15:57:46,INFO,Interest calculated for account 1009: 0.0
+2025-10-08 15:57:46,INFO,127.0.0.1 - - [08/Oct/2025 15:57:46] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 15:58:13,INFO,127.0.0.1 - - [08/Oct/2025 15:58:13] "OPTIONS /loan?loan_type=home&tan_number=TAN123&pancard_number=MCHPK6765W HTTP/1.1" 200 -
+2025-10-08 15:58:14,INFO,Loan request for account 1009
+2025-10-08 15:58:14,INFO,Params: loan_type=home, tan_number=TAN123, pancard_number=MCHPK6765W
+2025-10-08 15:58:14,INFO,Account 1009 fetched successfully.
+2025-10-08 15:58:14,WARNING,Invalid loan type for current account: home
+2025-10-08 15:58:14,INFO,127.0.0.1 - - [08/Oct/2025 15:58:14] "[31m[1mGET /loan?loan_type=home&tan_number=TAN123&pancard_number=MCHPK6765W HTTP/1.1[0m" 400 -
+2025-10-08 15:58:22,INFO,127.0.0.1 - - [08/Oct/2025 15:58:22] "OPTIONS /loan?loan_type=business&tan_number=TAN123&pancard_number=MCHPK6765W HTTP/1.1" 200 -
+2025-10-08 15:58:23,INFO,Loan request for account 1009
+2025-10-08 15:58:23,INFO,Params: loan_type=business, tan_number=TAN123, pancard_number=MCHPK6765W
+2025-10-08 15:58:23,INFO,Account 1009 fetched successfully.
+2025-10-08 15:58:23,INFO,Calculating loan: balance=10000.0, account_type=current, loan_type=business
+2025-10-08 15:58:23,INFO,Loan approved for current account: 6000.0
+2025-10-08 15:58:23,INFO,Loan approved for account 1009: 6000.0
+2025-10-08 15:58:23,INFO,127.0.0.1 - - [08/Oct/2025 15:58:23] "GET /loan?loan_type=business&tan_number=TAN123&pancard_number=MCHPK6765W HTTP/1.1" 200 -
+2025-10-08 15:58:39,INFO,127.0.0.1 - - [08/Oct/2025 15:58:39] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 15:58:40,INFO,Transaction request: {'amount': '1000', 'is_deposit': True}
+2025-10-08 15:58:40,INFO,Account 1009 fetched successfully.
+2025-10-08 15:58:40,INFO,Attempting deposit: balance=10000.0, amount=1000.0
+2025-10-08 15:58:40,INFO,Deposit successful: new_balance=11000.0
+2025-10-08 15:58:40,INFO,127.0.0.1 - - [08/Oct/2025 15:58:40] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 15:58:42,INFO,127.0.0.1 - - [08/Oct/2025 15:58:42] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:58:42,INFO,Fetching account details for JWT identity: 1009
+2025-10-08 15:58:42,INFO,Account 1009 fetched successfully.
+2025-10-08 15:58:42,INFO,127.0.0.1 - - [08/Oct/2025 15:58:42] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 15:58:49,INFO,127.0.0.1 - - [08/Oct/2025 15:58:49] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 15:58:50,INFO,Transaction request: {'amount': '1000', 'is_deposit': False}
+2025-10-08 15:58:50,INFO,Account 1009 fetched successfully.
+2025-10-08 15:58:50,INFO,Attempting withdrawal: balance=11000.0, amount=1000.0
+2025-10-08 15:58:50,INFO,Withdrawal successful: new_balance=10000.0
+2025-10-08 15:58:50,INFO,127.0.0.1 - - [08/Oct/2025 15:58:50] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 15:58:51,INFO,127.0.0.1 - - [08/Oct/2025 15:58:51] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 15:58:52,INFO,Fetching account details for JWT identity: 1009
+2025-10-08 15:58:52,INFO,Account 1009 fetched successfully.
+2025-10-08 15:58:52,INFO,127.0.0.1 - - [08/Oct/2025 15:58:52] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:18,INFO,127.0.0.1 - - [08/Oct/2025 16:24:18] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 16:24:18,INFO,127.0.0.1 - - [08/Oct/2025 16:24:18] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 16:24:18,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 16:24:18,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 16:24:18,INFO,Login successful for account 1008
+2025-10-08 16:24:18,INFO,127.0.0.1 - - [08/Oct/2025 16:24:18] "POST /login HTTP/1.1" 200 -
+2025-10-08 16:24:18,INFO,127.0.0.1 - - [08/Oct/2025 16:24:18] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:19,INFO,Login successful for account 1008
+2025-10-08 16:24:19,INFO,127.0.0.1 - - [08/Oct/2025 16:24:19] "POST /login HTTP/1.1" 200 -
+2025-10-08 16:24:19,INFO,127.0.0.1 - - [08/Oct/2025 16:24:19] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:19,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:24:19,INFO,Account 1008 fetched successfully.
+2025-10-08 16:24:19,INFO,127.0.0.1 - - [08/Oct/2025 16:24:19] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:19,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:24:19,INFO,Account 1008 fetched successfully.
+2025-10-08 16:24:19,INFO,127.0.0.1 - - [08/Oct/2025 16:24:19] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:19,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:24:19,INFO,Account 1008 fetched successfully.
+2025-10-08 16:24:19,INFO,127.0.0.1 - - [08/Oct/2025 16:24:19] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:25,INFO,127.0.0.1 - - [08/Oct/2025 16:24:25] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 16:24:25,INFO,Transaction request: {'amount': '12', 'is_deposit': True}
+2025-10-08 16:24:25,INFO,Account 1008 fetched successfully.
+2025-10-08 16:24:25,INFO,Attempting deposit: balance=84318.0, amount=12.0
+2025-10-08 16:24:25,INFO,Deposit successful: new_balance=84330.0
+2025-10-08 16:24:25,INFO,127.0.0.1 - - [08/Oct/2025 16:24:25] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 16:24:26,INFO,127.0.0.1 - - [08/Oct/2025 16:24:26] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:24:27,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:24:27,INFO,Account 1008 fetched successfully.
+2025-10-08 16:24:27,INFO,127.0.0.1 - - [08/Oct/2025 16:24:27] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:26:46,INFO,127.0.0.1 - - [08/Oct/2025 16:26:46] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 16:26:46,INFO,Transaction request: {'amount': '12', 'is_deposit': True}
+2025-10-08 16:26:46,INFO,Account 1008 fetched successfully.
+2025-10-08 16:26:46,INFO,Attempting deposit: balance=84330.0, amount=12.0
+2025-10-08 16:26:46,INFO,Deposit successful: new_balance=84342.0
+2025-10-08 16:26:46,INFO,127.0.0.1 - - [08/Oct/2025 16:26:46] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 16:26:47,INFO,127.0.0.1 - - [08/Oct/2025 16:26:47] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:26:48,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:26:48,INFO,Account 1008 fetched successfully.
+2025-10-08 16:26:48,INFO,127.0.0.1 - - [08/Oct/2025 16:26:48] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:26:53,INFO,127.0.0.1 - - [08/Oct/2025 16:26:53] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 16:26:53,INFO,Transaction request: {'amount': '12', 'is_deposit': True}
+2025-10-08 16:26:53,INFO,Account 1008 fetched successfully.
+2025-10-08 16:26:53,INFO,Attempting deposit: balance=84342.0, amount=12.0
+2025-10-08 16:26:53,INFO,Deposit successful: new_balance=84354.0
+2025-10-08 16:26:53,INFO,127.0.0.1 - - [08/Oct/2025 16:26:53] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 16:26:55,INFO,127.0.0.1 - - [08/Oct/2025 16:26:55] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:26:55,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:26:55,INFO,Account 1008 fetched successfully.
+2025-10-08 16:26:55,INFO,127.0.0.1 - - [08/Oct/2025 16:26:55] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:30:58,INFO,127.0.0.1 - - [08/Oct/2025 16:30:58] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:30:58,INFO,127.0.0.1 - - [08/Oct/2025 16:30:58] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:30:59,INFO,Calculating interest for account: 1008
+2025-10-08 16:30:59,INFO,Account 1008 fetched successfully.
+2025-10-08 16:30:59,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:30:59,INFO,Interest for savings account: 3374.16
+2025-10-08 16:30:59,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:30:59,INFO,127.0.0.1 - - [08/Oct/2025 16:30:59] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:30:59,INFO,Calculating interest for account: 1008
+2025-10-08 16:30:59,INFO,Account 1008 fetched successfully.
+2025-10-08 16:30:59,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:30:59,INFO,Interest for savings account: 3374.16
+2025-10-08 16:30:59,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:30:59,INFO,127.0.0.1 - - [08/Oct/2025 16:30:59] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:16,INFO,127.0.0.1 - - [08/Oct/2025 16:33:16] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 16:33:16,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 16:33:17,INFO,Login successful for account 1008
+2025-10-08 16:33:17,INFO,127.0.0.1 - - [08/Oct/2025 16:33:17] "POST /login HTTP/1.1" 200 -
+2025-10-08 16:33:17,INFO,127.0.0.1 - - [08/Oct/2025 16:33:17] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:33:17,INFO,127.0.0.1 - - [08/Oct/2025 16:33:17] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:33:17,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:33:17,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:17,INFO,127.0.0.1 - - [08/Oct/2025 16:33:17] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:33:17,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:33:17,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:17,INFO,127.0.0.1 - - [08/Oct/2025 16:33:17] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:33:21,INFO,127.0.0.1 - - [08/Oct/2025 16:33:21] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:21,INFO,127.0.0.1 - - [08/Oct/2025 16:33:21] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:21,INFO,Calculating interest for account: 1008
+2025-10-08 16:33:21,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:21,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:33:21,INFO,Interest for savings account: 3374.16
+2025-10-08 16:33:21,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:33:21,INFO,127.0.0.1 - - [08/Oct/2025 16:33:21] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:22,INFO,Calculating interest for account: 1008
+2025-10-08 16:33:22,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:22,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:33:22,INFO,Interest for savings account: 3374.16
+2025-10-08 16:33:22,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:33:22,INFO,127.0.0.1 - - [08/Oct/2025 16:33:22] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:31,INFO,127.0.0.1 - - [08/Oct/2025 16:33:31] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:31,INFO,127.0.0.1 - - [08/Oct/2025 16:33:31] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:31,INFO,Calculating interest for account: 1008
+2025-10-08 16:33:31,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:31,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:33:31,INFO,Interest for savings account: 3374.16
+2025-10-08 16:33:31,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:33:31,INFO,127.0.0.1 - - [08/Oct/2025 16:33:31] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:32,INFO,Calculating interest for account: 1008
+2025-10-08 16:33:32,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:32,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:33:32,INFO,Interest for savings account: 3374.16
+2025-10-08 16:33:32,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:33:32,INFO,127.0.0.1 - - [08/Oct/2025 16:33:32] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:33:44,INFO,127.0.0.1 - - [08/Oct/2025 16:33:44] "OPTIONS /loan?loan_type=business&tan_number=&pancard_number= HTTP/1.1" 200 -
+2025-10-08 16:33:44,INFO,Loan request for account 1008
+2025-10-08 16:33:44,INFO,Params: loan_type=business, tan_number=, pancard_number=
+2025-10-08 16:33:44,INFO,Account 1008 fetched successfully.
+2025-10-08 16:33:44,WARNING,Missing PAN card number
+2025-10-08 16:33:44,INFO,127.0.0.1 - - [08/Oct/2025 16:33:44] "[31m[1mGET /loan?loan_type=business&tan_number=&pancard_number= HTTP/1.1[0m" 400 -
+2025-10-08 16:34:53,INFO,127.0.0.1 - - [08/Oct/2025 16:34:53] "OPTIONS /add_account HTTP/1.1" 200 -
+2025-10-08 16:34:53,INFO,Received account creation request: {'name': 'Vashist', 'balance': '150', 'account_type': 'savings', 'adhaar_number': '098765432109', 'password': 'Vashist123'}
+2025-10-08 16:34:53,ERROR,Error fetching credentials: 'NoneType' object is not subscriptable
+2025-10-08 16:34:53,INFO,Next account number generated: 1010
+2025-10-08 16:34:53,INFO,Next account number generated: 1010
+2025-10-08 16:34:53,INFO,Account 1010 saved successfully.
+2025-10-08 16:34:53,INFO,Account created successfully: 1010
+2025-10-08 16:34:53,INFO,127.0.0.1 - - [08/Oct/2025 16:34:53] "[35m[1mPOST /add_account HTTP/1.1[0m" 201 -
+2025-10-08 16:35:11,INFO,127.0.0.1 - - [08/Oct/2025 16:35:11] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 16:35:12,INFO,Login attempt for name=Vashist, adhaar=098765432109
+2025-10-08 16:35:12,INFO,Login successful for account 1010
+2025-10-08 16:35:12,INFO,127.0.0.1 - - [08/Oct/2025 16:35:12] "POST /login HTTP/1.1" 200 -
+2025-10-08 16:35:12,INFO,127.0.0.1 - - [08/Oct/2025 16:35:12] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:35:12,INFO,127.0.0.1 - - [08/Oct/2025 16:35:12] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:35:12,INFO,Fetching account details for JWT identity: 1010
+2025-10-08 16:35:12,INFO,Account 1010 fetched successfully.
+2025-10-08 16:35:12,INFO,127.0.0.1 - - [08/Oct/2025 16:35:12] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:35:12,INFO,Fetching account details for JWT identity: 1010
+2025-10-08 16:35:12,INFO,Account 1010 fetched successfully.
+2025-10-08 16:35:12,INFO,127.0.0.1 - - [08/Oct/2025 16:35:12] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:35:37,INFO,127.0.0.1 - - [08/Oct/2025 16:35:37] "OPTIONS /transaction HTTP/1.1" 200 -
+2025-10-08 16:35:37,INFO,Transaction request: {'amount': '100000000', 'is_deposit': True}
+2025-10-08 16:35:37,INFO,Account 1010 fetched successfully.
+2025-10-08 16:35:37,INFO,Attempting deposit: balance=150.0, amount=100000000.0
+2025-10-08 16:35:37,INFO,Deposit successful: new_balance=100000150.0
+2025-10-08 16:35:37,INFO,127.0.0.1 - - [08/Oct/2025 16:35:37] "PUT /transaction HTTP/1.1" 200 -
+2025-10-08 16:35:39,INFO,127.0.0.1 - - [08/Oct/2025 16:35:39] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:35:39,INFO,Fetching account details for JWT identity: 1010
+2025-10-08 16:35:39,INFO,Account 1010 fetched successfully.
+2025-10-08 16:35:39,INFO,127.0.0.1 - - [08/Oct/2025 16:35:39] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:35:42,INFO,127.0.0.1 - - [08/Oct/2025 16:35:42] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:35:42,INFO,127.0.0.1 - - [08/Oct/2025 16:35:42] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:35:42,INFO,Calculating interest for account: 1010
+2025-10-08 16:35:42,INFO,Account 1010 fetched successfully.
+2025-10-08 16:35:42,INFO,Calculating interest: balance=100000150.0, account_type=savings
+2025-10-08 16:35:42,INFO,Interest for savings account: 4000006.0
+2025-10-08 16:35:42,INFO,Interest calculated for account 1010: 4000006.0
+2025-10-08 16:35:42,INFO,127.0.0.1 - - [08/Oct/2025 16:35:42] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:35:42,INFO,Calculating interest for account: 1010
+2025-10-08 16:35:42,INFO,Account 1010 fetched successfully.
+2025-10-08 16:35:42,INFO,Calculating interest: balance=100000150.0, account_type=savings
+2025-10-08 16:35:42,INFO,Interest for savings account: 4000006.0
+2025-10-08 16:35:42,INFO,Interest calculated for account 1010: 4000006.0
+2025-10-08 16:35:42,INFO,127.0.0.1 - - [08/Oct/2025 16:35:42] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:35:59,INFO,127.0.0.1 - - [08/Oct/2025 16:35:59] "OPTIONS /loan?loan_type=Car&tan_number=&pancard_number=098765432109 HTTP/1.1" 200 -
+2025-10-08 16:36:00,INFO,Loan request for account 1010
+2025-10-08 16:36:00,INFO,Params: loan_type=Car, tan_number=, pancard_number=098765432109
+2025-10-08 16:36:00,INFO,Account 1010 fetched successfully.
+2025-10-08 16:36:00,INFO,Calculating loan: balance=100000150.0, account_type=savings, loan_type=Car
+2025-10-08 16:36:00,INFO,Loan approved for savings account: 80000120.0
+2025-10-08 16:36:00,INFO,Loan approved for account 1010: 80000120.0
+2025-10-08 16:36:00,INFO,127.0.0.1 - - [08/Oct/2025 16:36:00] "GET /loan?loan_type=Car&tan_number=&pancard_number=098765432109 HTTP/1.1" 200 -
+2025-10-08 16:43:17,INFO,127.0.0.1 - - [08/Oct/2025 16:43:17] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 16:43:17,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 16:43:17,INFO,Login successful for account 1008
+2025-10-08 16:43:17,INFO,127.0.0.1 - - [08/Oct/2025 16:43:17] "POST /login HTTP/1.1" 200 -
+2025-10-08 16:43:17,INFO,127.0.0.1 - - [08/Oct/2025 16:43:17] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:43:17,INFO,127.0.0.1 - - [08/Oct/2025 16:43:17] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:43:17,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:43:17,INFO,Account 1008 fetched successfully.
+2025-10-08 16:43:17,INFO,127.0.0.1 - - [08/Oct/2025 16:43:17] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:43:18,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:43:18,INFO,Account 1008 fetched successfully.
+2025-10-08 16:43:18,INFO,127.0.0.1 - - [08/Oct/2025 16:43:18] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:43:53,INFO,127.0.0.1 - - [08/Oct/2025 16:43:53] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:43:53,INFO,127.0.0.1 - - [08/Oct/2025 16:43:53] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:43:53,INFO,Calculating interest for account: 1008
+2025-10-08 16:43:53,INFO,Account 1008 fetched successfully.
+2025-10-08 16:43:53,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:43:53,INFO,Interest for savings account: 3374.16
+2025-10-08 16:43:53,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:43:53,INFO,127.0.0.1 - - [08/Oct/2025 16:43:53] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:43:53,INFO,Calculating interest for account: 1008
+2025-10-08 16:43:53,INFO,Account 1008 fetched successfully.
+2025-10-08 16:43:53,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:43:53,INFO,Interest for savings account: 3374.16
+2025-10-08 16:43:53,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:43:53,INFO,127.0.0.1 - - [08/Oct/2025 16:43:53] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:01,INFO,127.0.0.1 - - [08/Oct/2025 16:44:01] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:01,INFO,127.0.0.1 - - [08/Oct/2025 16:44:01] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:01,INFO,Calculating interest for account: 1008
+2025-10-08 16:44:01,INFO,Account 1008 fetched successfully.
+2025-10-08 16:44:01,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:44:01,INFO,Interest for savings account: 3374.16
+2025-10-08 16:44:01,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:44:01,INFO,127.0.0.1 - - [08/Oct/2025 16:44:01] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:01,INFO,Calculating interest for account: 1008
+2025-10-08 16:44:01,INFO,Account 1008 fetched successfully.
+2025-10-08 16:44:01,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:44:01,INFO,Interest for savings account: 3374.16
+2025-10-08 16:44:01,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:44:01,INFO,127.0.0.1 - - [08/Oct/2025 16:44:01] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:27,INFO,127.0.0.1 - - [08/Oct/2025 16:44:27] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:27,INFO,127.0.0.1 - - [08/Oct/2025 16:44:27] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:27,INFO,Calculating interest for account: 1008
+2025-10-08 16:44:27,INFO,Account 1008 fetched successfully.
+2025-10-08 16:44:27,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:44:27,INFO,Interest for savings account: 3374.16
+2025-10-08 16:44:27,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:44:27,INFO,127.0.0.1 - - [08/Oct/2025 16:44:27] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:27,INFO,Calculating interest for account: 1008
+2025-10-08 16:44:27,INFO,Account 1008 fetched successfully.
+2025-10-08 16:44:27,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:44:27,INFO,Interest for savings account: 3374.16
+2025-10-08 16:44:27,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:44:27,INFO,127.0.0.1 - - [08/Oct/2025 16:44:27] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:44,INFO,127.0.0.1 - - [08/Oct/2025 16:44:44] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:44,INFO,127.0.0.1 - - [08/Oct/2025 16:44:44] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:44,INFO,Calculating interest for account: 1008
+2025-10-08 16:44:44,INFO,Account 1008 fetched successfully.
+2025-10-08 16:44:44,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:44:44,INFO,Interest for savings account: 3374.16
+2025-10-08 16:44:44,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:44:44,INFO,127.0.0.1 - - [08/Oct/2025 16:44:44] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:44:44,INFO,Calculating interest for account: 1008
+2025-10-08 16:44:44,INFO,Account 1008 fetched successfully.
+2025-10-08 16:44:44,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:44:44,INFO,Interest for savings account: 3374.16
+2025-10-08 16:44:44,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:44:44,INFO,127.0.0.1 - - [08/Oct/2025 16:44:44] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:46:35,INFO,127.0.0.1 - - [08/Oct/2025 16:46:35] "OPTIONS /login HTTP/1.1" 200 -
+2025-10-08 16:46:36,INFO,Login attempt for name=Vikas, adhaar=123412341234
+2025-10-08 16:46:36,INFO,Login successful for account 1008
+2025-10-08 16:46:36,INFO,127.0.0.1 - - [08/Oct/2025 16:46:36] "POST /login HTTP/1.1" 200 -
+2025-10-08 16:46:36,INFO,127.0.0.1 - - [08/Oct/2025 16:46:36] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:46:36,INFO,127.0.0.1 - - [08/Oct/2025 16:46:36] "OPTIONS /my_account HTTP/1.1" 200 -
+2025-10-08 16:46:36,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:46:36,INFO,Account 1008 fetched successfully.
+2025-10-08 16:46:36,INFO,127.0.0.1 - - [08/Oct/2025 16:46:36] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:46:36,INFO,Fetching account details for JWT identity: 1008
+2025-10-08 16:46:36,INFO,Account 1008 fetched successfully.
+2025-10-08 16:46:36,INFO,127.0.0.1 - - [08/Oct/2025 16:46:36] "GET /my_account HTTP/1.1" 200 -
+2025-10-08 16:46:42,INFO,127.0.0.1 - - [08/Oct/2025 16:46:42] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:46:43,INFO,127.0.0.1 - - [08/Oct/2025 16:46:43] "OPTIONS /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:46:43,INFO,Calculating interest for account: 1008
+2025-10-08 16:46:43,INFO,Account 1008 fetched successfully.
+2025-10-08 16:46:43,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:46:43,INFO,Interest for savings account: 3374.16
+2025-10-08 16:46:43,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:46:43,INFO,127.0.0.1 - - [08/Oct/2025 16:46:43] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:46:43,INFO,Calculating interest for account: 1008
+2025-10-08 16:46:43,INFO,Account 1008 fetched successfully.
+2025-10-08 16:46:43,INFO,Calculating interest: balance=84354.0, account_type=savings
+2025-10-08 16:46:43,INFO,Interest for savings account: 3374.16
+2025-10-08 16:46:43,INFO,Interest calculated for account 1008: 3374.16
+2025-10-08 16:46:43,INFO,127.0.0.1 - - [08/Oct/2025 16:46:43] "GET /calculate_interest HTTP/1.1" 200 -
+2025-10-08 16:46:59,INFO,127.0.0.1 - - [08/Oct/2025 16:46:59] "OPTIONS /loan?loan_type=business&tan_number=TAN1234&pancard_number=PAN1234 HTTP/1.1" 200 -
+2025-10-08 16:46:59,INFO,Loan request for account 1008
+2025-10-08 16:46:59,INFO,Params: loan_type=business, tan_number=TAN1234, pancard_number=PAN1234
+2025-10-08 16:46:59,INFO,Account 1008 fetched successfully.
+2025-10-08 16:46:59,WARNING,Invalid loan type for savings account: business
+2025-10-08 16:46:59,INFO,127.0.0.1 - - [08/Oct/2025 16:46:59] "[31m[1mGET /loan?loan_type=business&tan_number=TAN1234&pancard_number=PAN1234 HTTP/1.1[0m" 400 -
+2025-10-08 16:47:06,INFO,127.0.0.1 - - [08/Oct/2025 16:47:06] "OPTIONS /loan?loan_type=home&tan_number=TAN1234&pancard_number=PAN1234 HTTP/1.1" 200 -
+2025-10-08 16:47:06,INFO,Loan request for account 1008
+2025-10-08 16:47:06,INFO,Params: loan_type=home, tan_number=TAN1234, pancard_number=PAN1234
+2025-10-08 16:47:06,INFO,Account 1008 fetched successfully.
+2025-10-08 16:47:06,INFO,Calculating loan: balance=84354.0, account_type=savings, loan_type=home
+2025-10-08 16:47:06,INFO,Loan approved for savings account: 67483.2
+2025-10-08 16:47:06,INFO,Loan approved for account 1008: 67483.2
+2025-10-08 16:47:06,INFO,127.0.0.1 - - [08/Oct/2025 16:47:06] "GET /loan?loan_type=home&tan_number=TAN1234&pancard_number=PAN1234 HTTP/1.1" 200 -
